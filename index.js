@@ -57,13 +57,8 @@ function filterVIP(members) {
 function sumCredits(members) {
   // TODO: 實作此函式
   // 提示：用 reduce，初始值給 0
-  const number = members.reduce((acc, cur) => {
-    return acc + cur.credits;
-  }, 0);
-  if (number === []) {
-    return 0;
-  }
-  return number;
+  // 陣列是空的時候，callback 一次都不會執行，直接回傳這個初始值 0 = 空陣列回傳 0
+  return members.reduce((sum, member) => sum + member.credits, 0);
 }
 
 // ========== 任務四：讀取環境變數 ==========
